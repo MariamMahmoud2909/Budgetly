@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Budgetly.API/Budgetly.API.csproj" />
+    <Project Path="src/Budgetly.Application/Budgetly.Application.csproj" />
+    <Project Path="src/Budgetly.Domain/Budgetly.Domain.csproj" />
+    <Project Path="src/Budgetly.Infrastructure/Budgetly.Infrastructure.csproj" />
+  </Folder>
+</Solution>

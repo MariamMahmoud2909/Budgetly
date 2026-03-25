@@ -2,14 +2,20 @@
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
 ################################################################################
 
-Front-End/budgetly-client/node_modules/
-Front-End/budgetly-client/dist/
-Front-End/budgetly-client/.angular/
-/.vs
-/Back-End/.vs
-/Back-End/src/Budgetly.API/obj
-/Back-End/src/Budgetly.Application/obj
-/Back-End/src/Budgetly.Infrastructure/obj/Release/net10.0
-/Back-End/src/Budgetly.Infrastructure/obj/Debug/net10.0
-/Back-End/src/Budgetly.Infrastructure/obj
-/Back-End/src/Budgetly.Domain/obj
+**/bin/
+**/obj/
+*.user
+*.suo
+.vs/
+*.slnx.sqlite
+
+**/node_modules/
+**/dist/
+**/.angular/
+
+**/appsettings.Development.json
+**/*.env
+**/.env.local
+
+.DS_Store
+Thumbs.db
