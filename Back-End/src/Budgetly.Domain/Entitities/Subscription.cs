@@ -9,9 +9,9 @@
         public bool IsActive { get; set; }
 
         public Guid CategoryId { get; set; }
-        public Category Category { get; set; }
+        public Category Category { get; set; } = null!;
         public Guid PaymentMethodId { get; set; }
-        public PaymentMethod PaymentMethod { get; set; }
+        public PaymentMethod PaymentMethod { get; set; } = null!;
         public string UserId { get; set; } = string.Empty;
 
     }
