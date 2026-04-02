@@ -530,7 +530,7 @@ namespace Budgetly.Infrastructure.Migrations
                     b.HasOne("Budgetly.Infrastructure.Identity.ApplicationUser", null)
                         .WithMany("Categories")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Budgetly.Domain.Entitities.Investment", b =>

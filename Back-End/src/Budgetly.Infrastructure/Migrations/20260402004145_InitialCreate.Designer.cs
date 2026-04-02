@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Budgetly.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260329010700_Initial Create")]
+    [Migration("20260402004145_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -533,7 +533,7 @@ namespace Budgetly.Infrastructure.Migrations
                     b.HasOne("Budgetly.Infrastructure.Identity.ApplicationUser", null)
                         .WithMany("Categories")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Budgetly.Domain.Entitities.Investment", b =>
