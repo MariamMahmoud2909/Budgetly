@@ -25,7 +25,7 @@
             builder.HasOne<ApplicationUser>()
                    .WithMany(c => c.Categories)
                    .HasForeignKey(x => x.UserId)
-                   .OnDelete(DeleteBehavior.Cascade);
+                   .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
