@@ -16,6 +16,6 @@
 
         Task<bool> AnyAsync(Expression<Func<T, bool>> predicate);
 
-        Task<IEnumerable<T>> FindAsync( Func<IQueryable<T>, IQueryable<T>>? include = null);
+        Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>>? predicate = null, Func<IQueryable<T>, IQueryable<T>>? include = null);
     }
 }
