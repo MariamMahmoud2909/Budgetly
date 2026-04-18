@@ -6,6 +6,10 @@
         {
             services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
 
+            services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+
+            services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
+
             services.AddAutoMapper(typeof(DependencyInjection).Assembly);
 
             return services;

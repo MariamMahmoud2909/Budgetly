@@ -1,10 +1,4 @@
-﻿using Budgetly.Domain.Entitities;
-using Microsoft.AspNetCore.Identity;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Budgetly.Infrastructure.Identity
+﻿namespace Budgetly.Domain.Entities
 {
     public class ApplicationUser : IdentityUser
     {

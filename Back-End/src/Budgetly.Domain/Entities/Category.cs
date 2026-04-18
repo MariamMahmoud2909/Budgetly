@@ -1,4 +1,4 @@
-﻿namespace Budgetly.Domain.Entitities
+﻿namespace Budgetly.Domain.Entities
 {
     public class Category : BaseEntity
     {

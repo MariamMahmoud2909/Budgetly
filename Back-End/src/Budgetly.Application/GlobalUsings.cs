@@ -2,3 +2,8 @@
 global using Budgetly.Application.DTOs.Auth;
 global using MediatR;
 global using FluentValidation;
+global using Budgetly.Application.Common.Behaviors;
+global using Budgetly.Application.Common.Exceptions;
+global using Budgetly.Application.Contracts.Services;
+global using Budgetly.Domain.Entities;
+global using Microsoft.AspNetCore.Identity;

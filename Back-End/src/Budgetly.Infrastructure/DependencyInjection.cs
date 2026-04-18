@@ -18,10 +18,9 @@
                         .AddDefaultTokenProviders();
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<ITokenService, TokenService>();
+
             return services;
-
-
-            
         }
     }
 }
