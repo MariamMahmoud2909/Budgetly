@@ -1,7 +1,6 @@
-﻿global using Budgetly.Domain.Entitities;
+﻿global using Budgetly.Domain.Entities;
 global using Microsoft.EntityFrameworkCore;
 global using Microsoft.EntityFrameworkCore.Metadata.Builders;
-global using Budgetly.Infrastructure.Identity;
 global using Budgetly.Domain.Contracts.Repositories;
 global using System.Linq.Expressions;
 global using Budgetly.Domain.Common;
@@ -14,3 +13,7 @@ global using Microsoft.IdentityModel.Tokens;
 global using System.IdentityModel.Tokens.Jwt;
 global using System.Security.Claims;
 global using System.Text;
+global using Budgetly.Application.Contracts.Services;
+global using Budgetly.Application.Common.Exceptions;
+global using Budgetly.Infrastructure.Services;
+global using Microsoft.AspNetCore.Identity;

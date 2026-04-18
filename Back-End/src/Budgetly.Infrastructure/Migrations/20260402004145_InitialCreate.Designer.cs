@@ -25,7 +25,7 @@ namespace Budgetly.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.Category", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.Category", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -66,7 +66,7 @@ namespace Budgetly.Infrastructure.Migrations
                     b.ToTable("Categories", (string)null);
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.Investment", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.Investment", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -116,7 +116,7 @@ namespace Budgetly.Infrastructure.Migrations
                     b.ToTable("Investments", (string)null);
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.PaymentMethod", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.PaymentMethod", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -158,7 +158,7 @@ namespace Budgetly.Infrastructure.Migrations
                     b.ToTable("PaymentMethods", (string)null);
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.SavingGoal", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.SavingGoal", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -213,7 +213,7 @@ namespace Budgetly.Infrastructure.Migrations
                     b.ToTable("SavingGoals", (string)null);
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.Subscription", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.Subscription", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -265,7 +265,7 @@ namespace Budgetly.Infrastructure.Migrations
                     b.ToTable("Subscriptions", (string)null);
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.Transaction", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.Transaction", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -528,7 +528,7 @@ namespace Budgetly.Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.Category", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.Category", b =>
                 {
                     b.HasOne("Budgetly.Infrastructure.Identity.ApplicationUser", null)
                         .WithMany("Categories")
@@ -536,7 +536,7 @@ namespace Budgetly.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.Investment", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.Investment", b =>
                 {
                     b.HasOne("Budgetly.Infrastructure.Identity.ApplicationUser", null)
                         .WithMany("Investments")
@@ -545,7 +545,7 @@ namespace Budgetly.Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.PaymentMethod", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.PaymentMethod", b =>
                 {
                     b.HasOne("Budgetly.Infrastructure.Identity.ApplicationUser", null)
                         .WithMany("PaymentMethods")
@@ -554,9 +554,9 @@ namespace Budgetly.Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.SavingGoal", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.SavingGoal", b =>
                 {
-                    b.HasOne("Budgetly.Domain.Entitities.Category", "Category")
+                    b.HasOne("Budgetly.Domain.Entities.Category", "Category")
                         .WithMany("SavingGoals")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.SetNull);
@@ -570,15 +570,15 @@ namespace Budgetly.Infrastructure.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.Subscription", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.Subscription", b =>
                 {
-                    b.HasOne("Budgetly.Domain.Entitities.Category", "Category")
+                    b.HasOne("Budgetly.Domain.Entities.Category", "Category")
                         .WithMany("Subscriptions")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Budgetly.Domain.Entitities.PaymentMethod", "PaymentMethod")
+                    b.HasOne("Budgetly.Domain.Entities.PaymentMethod", "PaymentMethod")
                         .WithMany("Subscriptions")
                         .HasForeignKey("PaymentMethodId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -595,20 +595,20 @@ namespace Budgetly.Infrastructure.Migrations
                     b.Navigation("PaymentMethod");
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.Transaction", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.Transaction", b =>
                 {
-                    b.HasOne("Budgetly.Domain.Entitities.Category", "Category")
+                    b.HasOne("Budgetly.Domain.Entities.Category", "Category")
                         .WithMany("Transactions")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("Budgetly.Domain.Entitities.PaymentMethod", "PaymentMethod")
+                    b.HasOne("Budgetly.Domain.Entities.PaymentMethod", "PaymentMethod")
                         .WithMany("Transactions")
                         .HasForeignKey("PaymentMethodId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Budgetly.Domain.Entitities.PaymentMethod", "ToPaymentMethod")
+                    b.HasOne("Budgetly.Domain.Entities.PaymentMethod", "ToPaymentMethod")
                         .WithMany()
                         .HasForeignKey("ToPaymentMethodId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -677,7 +677,7 @@ namespace Budgetly.Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.Category", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.Category", b =>
                 {
                     b.Navigation("SavingGoals");
 
@@ -686,7 +686,7 @@ namespace Budgetly.Infrastructure.Migrations
                     b.Navigation("Transactions");
                 });
 
-            modelBuilder.Entity("Budgetly.Domain.Entitities.PaymentMethod", b =>
+            modelBuilder.Entity("Budgetly.Domain.Entities.PaymentMethod", b =>
                 {
                     b.Navigation("Subscriptions");
 
