@@ -1,2 +1,10 @@
 ﻿global using Budgetly.Application;
 global using Budgetly.Infrastructure;
+global using Budgetly.Application.DTOs.Auth;
+global using Budgetly.Application.Features.Auth.Commands.Register;
+global using MediatR;
+global using Microsoft.AspNetCore.Mvc;
+global using Budgetly.Application.Common.Exceptions;
+global using System.Net;
+global using System.Text.Json;
+global using Budgetly.API.Middleware;
