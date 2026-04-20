@@ -15,3 +15,4 @@ global using System.Security.Claims;
 global using System.Text;
 global using Budgetly.Application.Contracts.Services;
 global using Budgetly.Infrastructure.Services;
+global using Budgetly.Domain.Enums;
