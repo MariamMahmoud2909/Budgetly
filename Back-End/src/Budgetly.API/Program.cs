@@ -17,8 +17,9 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference(options =>
     {
         options.Title = "Budgetly API";
-        options.Theme = ScalarTheme.Moon;
+        options.Theme = ScalarTheme.BluePlanet;
     });
+    await DataSeeder.SeedAsync(app.Services);
 }
 
 app.UseMiddleware<ExceptionMiddleware>();

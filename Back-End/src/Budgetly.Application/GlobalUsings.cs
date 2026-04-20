@@ -7,3 +7,6 @@ global using Budgetly.Application.Common.Exceptions;
 global using Budgetly.Application.Contracts.Services;
 global using Budgetly.Domain.Entities;
 global using Microsoft.AspNetCore.Identity;
+global using Budgetly.Application.DTOs.Category;
+global using AutoMapper;
+global using Budgetly.Domain.Contracts.Repositories;
