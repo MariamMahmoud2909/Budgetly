@@ -30,7 +30,7 @@
             catch (Exception ex)
             {
                 await WriteErrorResponse(context, HttpStatusCode.InternalServerError,
-                    "An unexpected error occurred.");
+                    $"An unexpected error occurred. + {ex.Message }");
             }
         }
 

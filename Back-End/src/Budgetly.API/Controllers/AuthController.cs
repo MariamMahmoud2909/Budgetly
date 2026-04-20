@@ -1,6 +1,4 @@
-﻿using Budgetly.Application.Features.Auth.Commands.Login;
-
-namespace Budgetly.API.Controllers
+﻿namespace Budgetly.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
