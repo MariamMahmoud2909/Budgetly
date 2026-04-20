@@ -14,6 +14,5 @@ global using System.IdentityModel.Tokens.Jwt;
 global using System.Security.Claims;
 global using System.Text;
 global using Budgetly.Application.Contracts.Services;
-global using Budgetly.Application.Common.Exceptions;
 global using Budgetly.Infrastructure.Services;
-global using Microsoft.AspNetCore.Identity;
+global using Budgetly.Domain.Enums;

@@ -8,3 +8,5 @@ global using Budgetly.Application.Common.Exceptions;
 global using System.Net;
 global using System.Text.Json;
 global using Budgetly.API.Middleware;
+global using Budgetly.Application.Features.Auth.Commands.Login;
+global using Scalar.AspNetCore;
