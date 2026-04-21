@@ -11,5 +11,7 @@
         protected string CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
         protected Task<TResponse> Send<TResponse>(IRequest<TResponse> request) => _mediator.Send(request);
+
+        protected Task Send(IRequest request) => _mediator.Send(request);
     }
 }
