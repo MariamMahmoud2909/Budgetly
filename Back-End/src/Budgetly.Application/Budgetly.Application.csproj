@@ -5,23 +5,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Transactions\Commands\" />
-    <Folder Include="Features\Subscriptions\Queries\" />
+    <Folder Include="Features\Investment\Commands\CreateInvestment\" />
+    <Folder Include="Features\Investment\Queries\NewFolder\" />
     <Folder Include="Features\Investment\Queries\" />
-    <Folder Include="Features\PaymentMethods\Queries\" />
-    <Folder Include="Features\SavingGoals\Queries\" />
-    <Folder Include="Features\Transactions\Queries\" />
-    <Folder Include="Features\SavingGoals\Commands\" />
-    <Folder Include="Features\PaymentMethods\Commands\" />
-    <Folder Include="Features\Subscriptions\Commands\" />
-    <Folder Include="Features\Investment\Commands\" />
-    <Folder Include="Features\Categories\Commands\" />
-    <Folder Include="Features\Categories\Queries\" />
-    <Folder Include="Features\Subscriptions\" />
-    <Folder Include="Features\Transactions\" />
-    <Folder Include="Features\SavingGoals\" />
-    <Folder Include="Features\PaymentMethods\" />
-    <Folder Include="Features\Investment\" />
+    <Folder Include="Features\PaymentMethods\Commands\AddPaymentMethod\" />
+    <Folder Include="Features\PaymentMethods\Queries\GetPaymentMethods\" />
+    <Folder Include="Features\SavingGoals\Commands\CreateSavingGoal\" />
+    <Folder Include="Features\SavingGoals\Queries\GetSavingGoals\" />
+    <Folder Include="Features\Subscriptions\Commands\CreateSubscription\" />
+    <Folder Include="Features\Subscriptions\Queries\GetSubscriptions\" />
+    <Folder Include="Features\Transactions\Queries\GetTransactions\" />
   </ItemGroup>
 
   <ItemGroup>
