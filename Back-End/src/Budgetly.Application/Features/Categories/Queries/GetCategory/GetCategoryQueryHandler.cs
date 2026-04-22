@@ -2,9 +2,7 @@
 {
     public class GetCategoryQueryHandler : BaseHandler, IRequestHandler<GetCategoryQuery, CategoryDto>
     {
-        public GetCategoryQueryHandler(IUnitOfWork uow, IMapper mapper) : base(uow, mapper)
-        {
-        }
+        public GetCategoryQueryHandler(IUnitOfWork uow, IMapper mapper) : base(uow, mapper) { }
 
         public async Task<CategoryDto> Handle(GetCategoryQuery request, CancellationToken cancellationToken)
         {

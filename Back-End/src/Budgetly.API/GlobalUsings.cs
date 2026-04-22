@@ -19,3 +19,5 @@ global using Budgetly.Application.Features.Categories.Commands.CreateCategory;
 global using Budgetly.Application.Features.Categories.Commands.DeleteCategory;
 global using Budgetly.Application.Features.Categories.Queries.GetCategory;
 global using Budgetly.Application.Features.Categories.Commands.UpdateCategory;
+global using Budgetly.Application.Features.PaymentMethods.Queries.GetPaymentMethod;
+

@@ -9,7 +9,6 @@
     <Folder Include="Features\Investment\Queries\NewFolder\" />
     <Folder Include="Features\Investment\Queries\" />
     <Folder Include="Features\PaymentMethods\Commands\AddPaymentMethod\" />
-    <Folder Include="Features\PaymentMethods\Queries\GetPaymentMethods\" />
     <Folder Include="Features\SavingGoals\Commands\CreateSavingGoal\" />
     <Folder Include="Features\SavingGoals\Queries\GetSavingGoals\" />
     <Folder Include="Features\Subscriptions\Commands\CreateSubscription\" />
