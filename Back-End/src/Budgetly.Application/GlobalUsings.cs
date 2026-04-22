@@ -10,3 +10,4 @@ global using Microsoft.AspNetCore.Identity;
 global using Budgetly.Application.DTOs.Category;
 global using AutoMapper;
 global using Budgetly.Domain.Contracts.Repositories;
+global using Budgetly.Application.Common.Base;
