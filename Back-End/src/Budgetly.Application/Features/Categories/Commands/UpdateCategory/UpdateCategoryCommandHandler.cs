@@ -1,10 +1,10 @@
 ﻿namespace Budgetly.Application.Features.Categories.Commands.UpdateCategory
 {
-    public class UpdateCategoryCommandHandler : BaseHandler, IRequestHandler<UpdateCategoryCommand, CategoryDto>
+    public class UpdateCategoryCommandHandler : BaseHandler, IRequestHandler<UpdateCategoryCommand, CategoryresponseDto>
     {
         public UpdateCategoryCommandHandler(IUnitOfWork uow, IMapper mapper) : base(uow, mapper) {}
 
-        public async Task<CategoryDto> Handle(UpdateCategoryCommand request, CancellationToken cancellationToken)
+        public async Task<CategoryresponseDto> Handle(UpdateCategoryCommand request, CancellationToken cancellationToken)
         {
             var category = await Uow.Repository<Category>().GetByIdAsync(request.Id);
 
@@ -19,7 +19,7 @@
             Uow.Repository<Category>().Update(category);
             await Uow.CompleteAsync();
 
-            return Mapper.Map<CategoryDto>(category);
+            return Mapper.Map<CategoryresponseDto>(category);
         }
     }
 }

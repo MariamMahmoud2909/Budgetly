@@ -4,8 +4,8 @@
     {
         public MappingProfile()
         {
-            CreateMap<Category, CategoryDto>().ReverseMap();
-            CreateMap<CreateCategoryDto, Category>().ReverseMap();
+            CreateMap<Category, CategoryresponseDto>().ReverseMap();
+            CreateMap<CategoryDto, Category>().ReverseMap();
             CreateMap<CreatePaymentMethodDto, PaymentMethodResponseDto>().ReverseMap();
             CreateMap<UpdatePaymentMethodDto, PaymentMethodResponseDto>().ReverseMap();
             CreateMap<PaymentMethod, PaymentMethodResponseDto>().ReverseMap();
