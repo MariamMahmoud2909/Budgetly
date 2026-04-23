@@ -9,11 +9,18 @@
     <Folder Include="Features\Investment\Queries\NewFolder\" />
     <Folder Include="Features\Investment\Queries\" />
     <Folder Include="Features\PaymentMethods\Commands\AddPaymentMethod\" />
+    <Folder Include="Features\PaymentMethods\Commands\DeletePaymentMethod\" />
+    <Folder Include="Features\PaymentMethods\Commands\UpdatePaymentMethod\" />
     <Folder Include="Features\SavingGoals\Commands\CreateSavingGoal\" />
+    <Folder Include="Features\SavingGoals\Commands\DeleteSavingGoal\" />
+    <Folder Include="Features\SavingGoals\Commands\UpdateSavingGoal\" />
     <Folder Include="Features\SavingGoals\Queries\GetSavingGoals\" />
+    <Folder Include="Features\SavingGoals\Queries\GetSavingGoal\" />
     <Folder Include="Features\Subscriptions\Commands\CreateSubscription\" />
+    <Folder Include="Features\Subscriptions\Commands\DeleteSybscription\" />
+    <Folder Include="Features\Subscriptions\Commands\UpdateSybscription\" />
     <Folder Include="Features\Subscriptions\Queries\GetSubscriptions\" />
-    <Folder Include="Features\Transactions\Queries\GetTransactions\" />
+    <Folder Include="Features\Subscriptions\Queries\GetSubscription\" />
   </ItemGroup>
 
   <ItemGroup>
