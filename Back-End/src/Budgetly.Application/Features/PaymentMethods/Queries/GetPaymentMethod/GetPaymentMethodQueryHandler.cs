@@ -1,20 +1,20 @@
 ﻿namespace Budgetly.Application.Features.PaymentMethods.Queries.GetPaymentMethod
 {
-    public class GetPaymentMethodQueryHandler : BaseHandler, IRequestHandler<GetPaymentMethodQuery, PaymentMethodResponseDto>
+    public class GetPaymentMethodQueryHandler : BaseHandler, IRequestHandler<GetPaymentMethodQuery, PaymentMethodDto>
     {
         public GetPaymentMethodQueryHandler(IUnitOfWork uow, IMapper mapper) : base(uow, mapper) { }
 
-        public async Task<PaymentMethodResponseDto> Handle(GetPaymentMethodQuery request, CancellationToken cancellationToken)
+        public async Task<PaymentMethodDto> Handle(GetPaymentMethodQuery request, CancellationToken cancellationToken)
         {
-            var paymentMethod = await Uow.Repository<PaymentMethod>().GetByIdAsync(request.Id);
+            var entity = await Uow.Repository<PaymentMethod>().GetByIdAsync(request.Id);
 
-            if (paymentMethod is null)
+            if (entity is null)
                 throw new NotFoundException(nameof(PaymentMethod), request.Id);
 
-            if (paymentMethod.UserId != request.UserId)
-                throw new BadRequestException("You do not have such payment method.");
+            if (entity.UserId != request.UserId)
+                throw new BadRequestException("You do not have access to this .");
 
-            return Mapper.Map<PaymentMethodResponseDto>(paymentMethod);
+            return Mapper.Map<PaymentMethodDto>(entity);
         }
     }
 }

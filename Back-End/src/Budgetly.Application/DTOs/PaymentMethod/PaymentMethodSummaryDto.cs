@@ -7,12 +7,6 @@
         public PaymentMethodType Type { get; set; }
         public decimal Balance { get; set; }
         public bool IsActive { get; set; }
-
-        // For dropdowns and quick displays
-        public string DisplayName => $"{Name} ({Type})";
-        public string BalanceDisplay => Balance.ToString("C");
-
-        // For transaction forms - shows if method is usable
-        public bool CanUseForTransactions => IsActive;
+        public string DisplayName => $"{Name} ({Type}) - {Balance:C}";
     }
 }

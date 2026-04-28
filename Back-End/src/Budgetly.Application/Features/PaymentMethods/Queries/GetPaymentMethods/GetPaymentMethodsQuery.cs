@@ -1,4 +1,4 @@
 ﻿namespace Budgetly.Application.Features.PaymentMethods.Queries.GetPaymentMethods
 {
-    public record GetPaymentMethodsQuery(string UserId) : IRequest<List<PaymentMethodResponseDto>>;
+    public record GetPaymentMethodsQuery(string UserId) : IRequest<List<PaymentMethodDto>>;
 }
