@@ -1,19 +1,12 @@
 ﻿namespace Budgetly.Application.Features.Categories.Commands.UpdateCategory
 {
-    public class UpdateCategoryCommandHandler : IRequestHandler<UpdateCategoryCommand, CategoryDto>
+    public class UpdateCategoryCommandHandler : BaseHandler, IRequestHandler<UpdateCategoryCommand, CategoryresponseDto>
     {
-        private readonly IUnitOfWork _uow;
-        private readonly IMapper _mapper;
+        public UpdateCategoryCommandHandler(IUnitOfWork uow, IMapper mapper) : base(uow, mapper) {}
 
-        public UpdateCategoryCommandHandler(IUnitOfWork uow, IMapper mapper)
+        public async Task<CategoryresponseDto> Handle(UpdateCategoryCommand request, CancellationToken cancellationToken)
         {
-            _uow = uow;
-            _mapper = mapper;
-        }
-
-        public async Task<CategoryDto> Handle(UpdateCategoryCommand request, CancellationToken cancellationToken)
-        {
-            var category = await _uow.Repository<Category>().GetByIdAsync(request.Id);
+            var category = await Uow.Repository<Category>().GetByIdAsync(request.Id);
 
             if (category is null)
                 throw new NotFoundException(nameof(Category), request.Id);
@@ -21,12 +14,12 @@
             if (category.UserId != request.UserId)
                 throw new BadRequestException("You do not have access to this category.");
 
-            _mapper.Map(request.Dto, category);
+            Mapper.Map(request.Dto, category);
 
-            _uow.Repository<Category>().Update(category);
-            await _uow.CompleteAsync();
+            Uow.Repository<Category>().Update(category);
+            await Uow.CompleteAsync();
 
-            return _mapper.Map<CategoryDto>(category);
+            return Mapper.Map<CategoryresponseDto>(category);
         }
     }
 }

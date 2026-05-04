@@ -15,7 +15,7 @@
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(CreateCategoryDto dto)
+        public async Task<IActionResult> Create(CategoryDto dto)
         {
             var result = await Send(new CreateCategoryCommand(CurrentUserId, dto));
             return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
@@ -29,7 +29,7 @@
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, CreateCategoryDto dto)
+        public async Task<IActionResult> Update(Guid id, CategoryDto dto)
         {
             var result = Send(new UpdateCategoryCommand(CurrentUserId, id, dto));
             return Ok(result);

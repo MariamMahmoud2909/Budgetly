@@ -1,19 +1,12 @@
 ﻿namespace Budgetly.Application.Features.Categories.Queries.GetCategory
 {
-    public class GetCategoryQueryHandler : IRequestHandler<GetCategoryQuery, CategoryDto>
+    public class GetCategoryQueryHandler : BaseHandler, IRequestHandler<GetCategoryQuery, CategoryresponseDto>
     {
-        private readonly IUnitOfWork _uow;
-        private readonly IMapper _mapper;
+        public GetCategoryQueryHandler(IUnitOfWork uow, IMapper mapper) : base(uow, mapper) { }
 
-        public GetCategoryQueryHandler(IUnitOfWork uow, IMapper mapper)
+        public async Task<CategoryresponseDto> Handle(GetCategoryQuery request, CancellationToken cancellationToken)
         {
-            _uow = uow;
-            _mapper = mapper;
-        }
-
-        public async Task<CategoryDto> Handle(GetCategoryQuery request, CancellationToken cancellationToken)
-        {
-            var category = await _uow.Repository<Category>().GetByIdAsync(request.Id);
+            var category = await Uow.Repository<Category>().GetByIdAsync(request.Id);
 
             if (category is null)
                 throw new NotFoundException(nameof(Category), request.Id);
@@ -21,7 +14,7 @@
             if (category.UserId != request.UserId && !category.IsDefault)
                 throw new BadRequestException("You do not have access to this category.");
 
-            return _mapper.Map<CategoryDto>(category);
+            return Mapper.Map<CategoryresponseDto>(category);
         }
     }
 }
